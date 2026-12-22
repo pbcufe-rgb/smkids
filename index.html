@@ -119,6 +119,62 @@
     color: #039c47;
     width: 100%;
   }
+  .yt-card {
+    background: linear-gradient(135deg, #fff1ef 0%, #fff8f5 100%);
+    border: 1px solid #f3d2cd;
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 14px;
+  }
+  .yt-head {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 7px;
+  }
+  .yt-badge {
+    flex-shrink: 0;
+    width: 42px;
+    height: 30px;
+    border-radius: 9px;
+    background: #c9362f;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 4px 10px rgba(201, 54, 47, 0.24);
+  }
+  .yt-badge svg { display: block; }
+  .yt-title {
+    font-family: "Jua", sans-serif;
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 1.2;
+    margin: 0;
+    color: #b22c24;
+  }
+  .yt-desc {
+    margin: 0 0 14px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .yt-desc strong { color: #b22c24; font-weight: 700; }
+  .btn-yt {
+    width: 100%;
+    background: #c9362f;
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(201, 54, 47, 0.24);
+  }
+  .btn-yt:hover { background: #b52d26; }
+  .yt-arrow { font-size: 14px; line-height: 1; margin-left: 4px; }
+  @media (prefers-color-scheme: dark) {
+    .yt-card {
+      background: linear-gradient(135deg, #3b2523 0%, #2c211f 100%);
+      border-color: #5b3834;
+    }
+    .yt-title, .yt-desc strong { color: #ffb8b1; }
+    .yt-badge { box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3); }
+    .btn-yt { box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28); }
+  }
   .brand-title {
     font-family: "Jua", sans-serif;
     font-size: 21px;
@@ -693,6 +749,17 @@
       <div style="margin-top:10px; font-size:12px; opacity:0.9; text-align:center;">
         초대 코드는 개인정보 보호를 위해 홈페이지에 공개하지 않으며, 입소 시 원에서 개별 안내해 드립니다.
       </div>
+    </div>
+
+    <div class="yt-card">
+      <div class="yt-head">
+        <span class="yt-badge" aria-hidden="true">
+          <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" focusable="false"><path d="M4.3 2.6v10.8L13.4 8z" fill="#fff"/></svg>
+        </span>
+        <h2 class="yt-title">소명어린이집 유튜브</h2>
+      </div>
+      <p class="yt-desc">운동회·캠프·반별 활동 영상 <strong>690+개</strong> 모아보기</p>
+      <a class="btn btn-yt" href="https://www.youtube.com/@MrDongchulShin" target="_blank" rel="noopener" aria-label="소명어린이집 유튜브 채널 보러가기 (새 창)">채널 보러가기 <span class="yt-arrow" aria-hidden="true">↗</span></a>
     </div>
 
     <button class="meal-shortcut" type="button" onclick="goTab('meals')">
