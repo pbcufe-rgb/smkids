@@ -694,6 +694,39 @@
   .meal-shortcut-text { flex: 1; min-width: 0; }
   .meal-shortcut-date { font-size: 13px; font-weight: 600; color: var(--muted); white-space: nowrap; }
   .meal-shortcut-arrow { font-size: 18px; line-height: 1; color: var(--accent-deep); }
+  /* Meal date switcher */
+  .day-bar {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 0 0 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  .day-bar::-webkit-scrollbar { display: none; }
+  .day-btn {
+    flex-shrink: 0;
+    min-height: 34px;
+    padding: 0 13px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface-soft);
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .day-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(240, 138, 36, 0.28);
+  }
 </style>
 </head>
 <body>
@@ -764,8 +797,8 @@
 
     <button class="meal-shortcut" type="button" onclick="goTab('meals')">
       <span class="meal-shortcut-emoji" aria-hidden="true">🍚</span>
-      <span class="meal-shortcut-text">오늘의 급·간식 보기</span>
-      <span class="meal-shortcut-date">2026.12.21</span>
+      <span class="meal-shortcut-text">오늘의 급·간식 보기 —</span>
+      <span class="meal-shortcut-date" id="meal-shortcut-date">2026.12.22</span>
       <span class="meal-shortcut-arrow" aria-hidden="true">›</span>
     </button>
 
@@ -914,7 +947,7 @@
       <div class="meals-head">
         <div>
           <h2>오늘의 급·간식</h2>
-          <div class="meals-date">2026년 12월 21일</div>
+          <div class="meals-date" id="meals-date">2026년 12월 22일</div>
         </div>
         <div class="seg" role="tablist" aria-label="반 선택">
           <button type="button" class="seg-btn active" data-meal="kids" role="tab" aria-selected="true" aria-controls="meal-kids" onclick="setMeal('kids')">유아반</button>
@@ -922,29 +955,32 @@
         </div>
       </div>
 
+      <!-- 날짜 버튼은 아래 스크립트의 MEAL_DAYS 목록으로 자동 생성됩니다 -->
+      <div id="meal-days" class="day-bar" role="tablist" aria-label="식단 날짜 선택"></div>
+
       <div id="meal-kids" class="meal-pane active" role="tabpanel">
-        <a class="meal-photo" href="meals/2026-12-21-kids.jpg" data-title="2026년 12월 21일 급·간식 (유아반)" data-date="소명어린이집" onclick="openPoster(this); return false;">
-          <img src="meals/2026-12-21-kids.jpg" alt="2026년 12월 21일 급·간식 유아반 식단표" loading="lazy">
+        <a class="meal-photo" href="meals/2026-12-22-kids.jpg" data-title="2026년 12월 22일 급·간식 (유아반)" data-date="소명어린이집" onclick="openPoster(this); return false;">
+          <img src="meals/2026-12-22-kids.jpg" alt="2026년 12월 22일 급·간식 유아반 식단표" loading="lazy">
           <span class="meal-photo-hint">🔍 크게 보기</span>
         </a>
         <ul class="meal-list">
-          <li><span class="meal-tag">오전간식</span><span class="meal-menu">김가루죽</span></li>
-          <li><span class="meal-tag">점심</span><span class="meal-menu">흑미밥 · 수제비국 · 훈제오리채소찜 · 잔멸치볶음 · 배추김치</span></li>
-          <li><span class="meal-tag green">오후간식</span><span class="meal-menu">사과 · 우유</span></li>
-          <li><span class="meal-tag green">연장간식</span><span class="meal-menu">잔치국수</span></li>
+          <li><span class="meal-tag">오전간식</span><span class="meal-menu">소고기죽</span></li>
+          <li><span class="meal-tag">점심</span><span class="meal-menu">현미밥 · 두부탕국 · 채소달걀말이 · 브로콜리참깨소스무침 · 배추김치</span></li>
+          <li><span class="meal-tag green">오후간식</span><span class="meal-menu">골드키위 · 우유</span></li>
+          <li><span class="meal-tag green">연장간식</span><span class="meal-menu">크라샹 · 우유</span></li>
         </ul>
       </div>
 
       <div id="meal-infant" class="meal-pane" role="tabpanel">
-        <a class="meal-photo" href="meals/2026-12-21-infant.jpg" data-title="2026년 12월 21일 급·간식 (영아반)" data-date="소명어린이집" onclick="openPoster(this); return false;">
-          <img src="meals/2026-12-21-infant.jpg" alt="2026년 12월 21일 급·간식 영아반 식단표" loading="lazy">
+        <a class="meal-photo" href="meals/2026-12-22-infant.jpg" data-title="2026년 12월 22일 급·간식 (영아반)" data-date="소명어린이집" onclick="openPoster(this); return false;">
+          <img src="meals/2026-12-22-infant.jpg" alt="2026년 12월 22일 급·간식 영아반 식단표" loading="lazy">
           <span class="meal-photo-hint">🔍 크게 보기</span>
         </a>
         <ul class="meal-list">
-          <li><span class="meal-tag">오전간식</span><span class="meal-menu">김가루죽</span></li>
-          <li><span class="meal-tag">점심</span><span class="meal-menu">백미밥 · 수제비국 · 훈제오리채소찜 · 잔멸치볶음 · 백김치</span></li>
-          <li><span class="meal-tag green">오후간식</span><span class="meal-menu">사과 · 우유</span></li>
-          <li><span class="meal-tag green">연장간식</span><span class="meal-menu">잔치국수</span></li>
+          <li><span class="meal-tag">오전간식</span><span class="meal-menu">소고기죽</span></li>
+          <li><span class="meal-tag">점심</span><span class="meal-menu">백미밥 · 두부탕국 · 채소달걀말이 · 브로콜리참깨소스무침 · 백김치</span></li>
+          <li><span class="meal-tag green">오후간식</span><span class="meal-menu">골드키위 · 우유</span></li>
+          <li><span class="meal-tag green">연장간식</span><span class="meal-menu">크라샹 · 우유</span></li>
         </ul>
       </div>
     </div>
@@ -1030,6 +1066,91 @@
       b.setAttribute('aria-selected', on ? 'true' : 'false');
     });
   }
+
+  /* 급·간식 식단 데이터 — 새 날짜는 이 배열 맨 앞에 한 항목만 추가하면 날짜 버튼과 식단이 자동 반영됩니다.
+     사진은 meals/{date}-kids.jpg, meals/{date}-infant.jpg 파일을 함께 올려 주세요. */
+  const MEAL_DAYS = [
+    {
+      date: '2026-12-22',
+      morning: '소고기죽',
+      afternoon: '골드키위 · 우유',
+      evening: '크라샹 · 우유',
+      kids: { lunch: '현미밥 · 두부탕국 · 채소달걀말이 · 브로콜리참깨소스무침 · 배추김치' },
+      infant: { lunch: '백미밥 · 두부탕국 · 채소달걀말이 · 브로콜리참깨소스무침 · 백김치' }
+    },
+    {
+      date: '2026-12-21',
+      morning: '김가루죽',
+      afternoon: '사과 · 우유',
+      evening: '잔치국수',
+      kids: { lunch: '흑미밥 · 수제비국 · 훈제오리채소찜 · 잔멸치볶음 · 배추김치' },
+      infant: { lunch: '백미밥 · 수제비국 · 훈제오리채소찜 · 잔멸치볶음 · 백김치' }
+    }
+  ];
+  const MEAL_KIND_LABEL = { kids: '유아반', infant: '영아반' };
+
+  function mealFullDate(date) {
+    const parts = date.split('-').map(Number);
+    return parts[0] + '년 ' + parts[1] + '월 ' + parts[2] + '일';
+  }
+  function mealShortDate(date) {
+    const parts = date.split('-').map(Number);
+    return parts[1] + '.' + String(parts[2]).padStart(2, '0');
+  }
+  function kstToday() {
+    try {
+      return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+    } catch (e) {
+      return '';
+    }
+  }
+
+  function setMealDay(date) {
+    const day = MEAL_DAYS.find(d => d.date === date);
+    if (!day) return;
+    document.getElementById('meals-date').textContent = mealFullDate(day.date);
+    document.querySelectorAll('.day-btn').forEach(b => {
+      const on = b.dataset.day === day.date;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    ['kids', 'infant'].forEach(kind => {
+      const pane = document.getElementById('meal-' + kind);
+      const photo = pane.querySelector('.meal-photo');
+      const img = pane.querySelector('img');
+      const label = MEAL_KIND_LABEL[kind];
+      const full = mealFullDate(day.date);
+      const src = 'meals/' + day.date + '-' + kind + '.jpg';
+      photo.setAttribute('href', src);
+      photo.setAttribute('data-title', full + ' 급·간식 (' + label + ')');
+      img.setAttribute('src', src);
+      img.setAttribute('alt', full + ' 급·간식 ' + label + ' 식단표');
+      const menus = [day.morning, day[kind].lunch, day.afternoon, day.evening];
+      pane.querySelectorAll('.meal-menu').forEach((el, i) => { el.textContent = menus[i]; });
+    });
+  }
+
+  function renderMealDays() {
+    const bar = document.getElementById('meal-days');
+    if (!bar || !MEAL_DAYS.length) return;
+    const today = kstToday();
+    bar.innerHTML = '';
+    MEAL_DAYS.forEach(day => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'day-btn';
+      btn.dataset.day = day.date;
+      btn.setAttribute('role', 'tab');
+      btn.setAttribute('aria-selected', 'false');
+      btn.textContent = mealShortDate(day.date) + (day.date === today ? '(오늘)' : '');
+      btn.addEventListener('click', () => setMealDay(day.date));
+      bar.appendChild(btn);
+    });
+    const shortcut = document.getElementById('meal-shortcut-date');
+    if (shortcut) shortcut.textContent = MEAL_DAYS[0].date.replace(/-/g, '.');
+    setMealDay(MEAL_DAYS[0].date);
+  }
+  renderMealDays();
 
   let lastPosterTrigger = null;
   function openPoster(el) {
