@@ -805,7 +805,7 @@
     <button class="meal-shortcut" type="button" onclick="goTab('meals')">
       <span class="meal-shortcut-emoji" aria-hidden="true">🍚</span>
       <span class="meal-shortcut-text">오늘의 급·간식 보기 —</span>
-      <span class="meal-shortcut-date" id="meal-shortcut-date">2026.12.22</span>
+      <span class="meal-shortcut-date" id="meal-shortcut-date">2026.12.23</span>
       <span class="meal-shortcut-arrow" aria-hidden="true">›</span>
     </button>
 
@@ -974,7 +974,7 @@
       <div class="meals-head">
         <div>
           <h2>오늘의 급·간식</h2>
-          <div class="meals-date" id="meals-date">2026년 12월 22일</div>
+          <div class="meals-date" id="meals-date">2026년 12월 23일</div>
         </div>
         <div class="seg" role="tablist" aria-label="반 선택">
           <button type="button" class="seg-btn active" data-meal="kids" role="tab" aria-selected="true" aria-controls="meal-kids" onclick="setMeal('kids')">유아반</button>
@@ -986,28 +986,28 @@
       <div id="meal-days" class="day-bar" role="tablist" aria-label="식단 날짜 선택"></div>
 
       <div id="meal-kids" class="meal-pane active" role="tabpanel">
-        <a class="meal-photo" href="meals/2026-12-22-kids.jpg" data-title="2026년 12월 22일 급·간식 (유아반)" data-date="소명어린이집" onclick="openPoster(this); return false;">
-          <img src="meals/2026-12-22-kids.jpg" alt="2026년 12월 22일 급·간식 유아반 식단표" loading="lazy">
+        <a class="meal-photo" href="meals/2026-12-23-kids.jpg" data-title="2026년 12월 23일 급·간식 (유아반)" data-date="소명어린이집" onclick="openPoster(this); return false;">
+          <img src="meals/2026-12-23-kids.jpg" alt="2026년 12월 23일 급·간식 유아반 식단표" loading="lazy">
           <span class="meal-photo-hint">🔍 크게 보기</span>
         </a>
         <ul class="meal-list">
-          <li><span class="meal-tag">오전간식</span><span class="meal-menu">소고기죽</span></li>
-          <li><span class="meal-tag">점심</span><span class="meal-menu">현미밥 · 두부탕국 · 채소달걀말이 · 브로콜리참깨소스무침 · 배추김치</span></li>
-          <li><span class="meal-tag green">오후간식</span><span class="meal-menu">골드키위 · 우유</span></li>
-          <li><span class="meal-tag green">연장간식</span><span class="meal-menu">크라샹 · 우유</span></li>
+          <li><span class="meal-tag">오전간식</span><span class="meal-menu">돼지고기채소죽</span></li>
+          <li><span class="meal-tag">점심</span><span class="meal-menu">백미밥 · 열무된장국 · 닭갈비 · 파프리카양파조림 · 배추김치</span></li>
+          <li><span class="meal-tag green">오후간식</span><span class="meal-menu">바나나 · 우유</span></li>
+          <li><span class="meal-tag green">연장간식</span><span class="meal-menu">감자전 · 옥수수차</span></li>
         </ul>
       </div>
 
       <div id="meal-infant" class="meal-pane" role="tabpanel">
-        <a class="meal-photo" href="meals/2026-12-22-infant.jpg" data-title="2026년 12월 22일 급·간식 (영아반)" data-date="소명어린이집" onclick="openPoster(this); return false;">
-          <img src="meals/2026-12-22-infant.jpg" alt="2026년 12월 22일 급·간식 영아반 식단표" loading="lazy">
+        <a class="meal-photo" href="meals/2026-12-23-infant.jpg" data-title="2026년 12월 23일 급·간식 (영아반)" data-date="소명어린이집" onclick="openPoster(this); return false;">
+          <img src="meals/2026-12-23-infant.jpg" alt="2026년 12월 23일 급·간식 영아반 식단표" loading="lazy">
           <span class="meal-photo-hint">🔍 크게 보기</span>
         </a>
         <ul class="meal-list">
-          <li><span class="meal-tag">오전간식</span><span class="meal-menu">소고기죽</span></li>
-          <li><span class="meal-tag">점심</span><span class="meal-menu">백미밥 · 두부탕국 · 채소달걀말이 · 브로콜리참깨소스무침 · 백김치</span></li>
-          <li><span class="meal-tag green">오후간식</span><span class="meal-menu">골드키위 · 우유</span></li>
-          <li><span class="meal-tag green">연장간식</span><span class="meal-menu">크라샹 · 우유</span></li>
+          <li><span class="meal-tag">오전간식</span><span class="meal-menu">돼지고기채소죽</span></li>
+          <li><span class="meal-tag">점심</span><span class="meal-menu">백미밥 · 열무된장국 · 닭갈비 · 파프리카양파조림 · 백김치</span></li>
+          <li><span class="meal-tag green">오후간식</span><span class="meal-menu">바나나 · 우유</span></li>
+          <li><span class="meal-tag green">연장간식</span><span class="meal-menu">감자전 · 옥수수차</span></li>
         </ul>
       </div>
     </div>
@@ -1097,6 +1097,14 @@
   /* 급·간식 식단 데이터 — 새 날짜는 이 배열 맨 앞에 한 항목만 추가하면 날짜 버튼과 식단이 자동 반영됩니다.
      사진은 meals/{date}-kids.jpg, meals/{date}-infant.jpg 파일을 함께 올려 주세요. */
   const MEAL_DAYS = [
+    {
+      date: '2026-12-23',
+      morning: '돼지고기채소죽',
+      afternoon: '바나나 · 우유',
+      evening: '감자전 · 옥수수차',
+      kids: { lunch: '백미밥 · 열무된장국 · 닭갈비 · 파프리카양파조림 · 배추김치' },
+      infant: { lunch: '백미밥 · 열무된장국 · 닭갈비 · 파프리카양파조림 · 백김치' }
+    },
     {
       date: '2026-12-22',
       morning: '소고기죽',
