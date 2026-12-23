@@ -643,6 +643,26 @@
     border-radius: 999px;
     padding: 6px 10px;
   }
+  /* Night view gallery (visit tab) */
+  .night-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    align-items: start;
+  }
+  .night-photo {
+    position: relative;
+    display: block;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background: #1a1612;
+    cursor: zoom-in;
+  }
+  .night-photo img { display: block; width: 100%; height: auto; }
+  @media (max-width: 520px) {
+    .night-grid { grid-template-columns: 1fr; }
+  }
   .meal-list { list-style: none; margin: 0; padding: 0; }
   .meal-list li {
     display: flex;
@@ -1022,6 +1042,21 @@
   </section>
 
   <section id="panel-visit" class="panel">
+    <div class="card">
+      <h2>소명어린이집 야경</h2>
+      <p style="margin:0 0 14px; color: var(--muted); font-size:15px;">밤이 되면 입구 간판과 커튼 전구 불빛이 아이들을 맞이합니다. 사진을 누르면 크게 볼 수 있습니다.</p>
+      <div class="night-grid">
+        <a class="night-photo" href="gallery/night-exterior.jpg" data-title="소명어린이집 야경 · 전체 외관" data-date="대구 동구 율하동로28길 39" onclick="openPoster(this); return false;">
+          <img src="gallery/night-exterior.jpg" alt="소명어린이집 야경 전체 외관 (차량 번호판 가림 처리)" loading="lazy">
+          <span class="meal-photo-hint">🔍 크게 보기</span>
+        </a>
+        <a class="night-photo" href="gallery/night-entrance.jpg" data-title="소명어린이집 야경 · 입구 간판" data-date="대구 동구 율하동로28길 39" onclick="openPoster(this); return false;">
+          <img src="gallery/night-entrance.jpg" alt="소명어린이집 야경 입구 간판과 커튼 전구 (사진판 가림 처리)" loading="lazy">
+          <span class="meal-photo-hint">🔍 크게 보기</span>
+        </a>
+      </div>
+    </div>
+
     <div class="card">
       <h2>오시는 길 · 문의</h2>
       <div class="fact-row"><span class="fact-label">주소</span><span class="fact-value">대구 동구 율하동로28길 39 (신기동)</span></div>
