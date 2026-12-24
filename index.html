@@ -569,6 +569,32 @@
     border: 1px solid var(--line);
     background: #fff;
   }
+  .poster-thumbs {
+    display: none;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .poster-thumbs.show { display: flex; }
+  .poster-thumb {
+    flex: 1 1 0;
+    max-width: 110px;
+    padding: 0;
+    border: 2px solid transparent;
+    border-radius: 12px;
+    background: transparent;
+    overflow: hidden;
+    cursor: pointer;
+  }
+  .poster-thumb img {
+    display: block;
+    width: 100%;
+    height: 68px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: none;
+    background: #fff;
+  }
+  .poster-thumb.active { border-color: var(--accent); }
   .poster-foot {
     display: flex;
     align-items: center;
@@ -852,7 +878,7 @@
     <button class="meal-shortcut" type="button" onclick="goTab('meals')">
       <span class="meal-shortcut-emoji" aria-hidden="true">🍚</span>
       <span class="meal-shortcut-text">오늘의 급·간식 보기 —</span>
-      <span class="meal-shortcut-date" id="meal-shortcut-date">2026.12.23</span>
+      <span class="meal-shortcut-date" id="meal-shortcut-date">2026.12.24</span>
       <span class="meal-shortcut-arrow" aria-hidden="true">›</span>
     </button>
 
@@ -912,6 +938,16 @@
               <span class="notice-date">2026.12.23–24</span>
             </span>
             <span class="poster-chip">포스터 <span class="poster-arrow" aria-hidden="true">›</span></span>
+          </a>
+        </li>
+        <li class="notice-item poster-item">
+          <a class="poster-btn" href="gallery/christmas-buffet-2026-1.jpg" data-title="🎄 2026 크리스마스 파티 점심뷔페" data-date="2026.12.24" data-alt="2026 크리스마스 파티 점심뷔페 상차림" data-gallery="gallery/christmas-buffet-2026-1.jpg,gallery/christmas-buffet-2026-2.jpg" onclick="openPoster(this); return false;">
+            <span class="notice-tag">행사</span>
+            <span class="poster-text">
+              <span class="notice-title">🎄 2026 크리스마스 파티 점심뷔페</span>
+              <span class="notice-date">2026.12.24</span>
+            </span>
+            <span class="poster-chip">사진 <span class="poster-arrow" aria-hidden="true">›</span></span>
           </a>
         </li>
         <li class="notice-item poster-item">
@@ -1060,6 +1096,16 @@
           </a>
         </li>
         <li class="notice-item poster-item">
+          <a class="poster-btn" href="gallery/christmas-buffet-2026-1.jpg" data-title="🎄 2026 크리스마스 파티 점심뷔페" data-date="2026.12.24" data-alt="2026 크리스마스 파티 점심뷔페 상차림" data-gallery="gallery/christmas-buffet-2026-1.jpg,gallery/christmas-buffet-2026-2.jpg" onclick="openPoster(this); return false;">
+            <span class="notice-tag">행사</span>
+            <span class="poster-text">
+              <span class="notice-title">🎄 2026 크리스마스 파티 점심뷔페</span>
+              <span class="notice-date">2026.12.24</span>
+            </span>
+            <span class="poster-chip">사진 <span class="poster-arrow" aria-hidden="true">›</span></span>
+          </a>
+        </li>
+        <li class="notice-item poster-item">
           <a class="poster-btn" href="posters/fire-drill-2026-12-23.jpg" data-title="소방대피훈련 (전 반 안전교육 · 모의 대피)" data-date="2026.12.23" onclick="openPoster(this); return false;">
             <span class="notice-tag green">안전</span>
             <span class="poster-text">
@@ -1099,7 +1145,7 @@
       <div class="meals-head">
         <div>
           <h2>오늘의 급·간식</h2>
-          <div class="meals-date" id="meals-date">2026년 12월 23일</div>
+          <div class="meals-date" id="meals-date">2026년 12월 24일</div>
         </div>
         <div class="seg" role="tablist" aria-label="반 선택">
           <button type="button" class="seg-btn active" data-meal="kids" role="tab" aria-selected="true" aria-controls="meal-kids" onclick="setMeal('kids')">유아반</button>
@@ -1111,28 +1157,28 @@
       <div id="meal-days" class="day-bar" role="tablist" aria-label="식단 날짜 선택"></div>
 
       <div id="meal-kids" class="meal-pane active" role="tabpanel">
-        <a class="meal-photo" href="meals/2026-12-23-kids.jpg" data-title="2026년 12월 23일 급·간식 (유아반)" data-date="소명어린이집" onclick="openPoster(this); return false;">
-          <img src="meals/2026-12-23-kids.jpg" alt="2026년 12월 23일 급·간식 유아반 식단표" loading="lazy">
+        <a class="meal-photo" href="meals/2026-12-24-kids.jpg" data-title="2026년 12월 24일 급·간식 (유아반)" data-date="소명어린이집" onclick="openPoster(this); return false;">
+          <img src="meals/2026-12-24-kids.jpg" alt="2026년 12월 24일 급·간식 유아반 식단표" loading="lazy">
           <span class="meal-photo-hint">🔍 크게 보기</span>
         </a>
         <ul class="meal-list">
-          <li><span class="meal-tag">오전간식</span><span class="meal-menu">돼지고기채소죽</span></li>
-          <li><span class="meal-tag">점심</span><span class="meal-menu">백미밥 · 열무된장국 · 닭갈비 · 파프리카양파조림 · 배추김치</span></li>
-          <li><span class="meal-tag green">오후간식</span><span class="meal-menu">바나나 · 우유</span></li>
-          <li><span class="meal-tag green">연장간식</span><span class="meal-menu">감자전 · 옥수수차</span></li>
+          <li><span class="meal-tag">오전간식</span><span class="meal-menu">단호박죽</span></li>
+          <li><span class="meal-tag">점심</span><span class="meal-menu">수수밥 · 무채국 · 과일샐러드 · 느타리버섯불고기 · 피자 · 치킨너겟 · 떡볶이 · 배추김치</span></li>
+          <li><span class="meal-tag green">오후간식</span><span class="meal-menu">머핀 · 우유</span></li>
+          <li><span class="meal-tag green">연장간식</span><span class="meal-menu">구운계란 · 액상발효유</span></li>
         </ul>
       </div>
 
       <div id="meal-infant" class="meal-pane" role="tabpanel">
-        <a class="meal-photo" href="meals/2026-12-23-infant.jpg" data-title="2026년 12월 23일 급·간식 (영아반)" data-date="소명어린이집" onclick="openPoster(this); return false;">
-          <img src="meals/2026-12-23-infant.jpg" alt="2026년 12월 23일 급·간식 영아반 식단표" loading="lazy">
+        <a class="meal-photo" href="meals/2026-12-24-infant.jpg" data-title="2026년 12월 24일 급·간식 (영아반)" data-date="소명어린이집" onclick="openPoster(this); return false;">
+          <img src="meals/2026-12-24-infant.jpg" alt="2026년 12월 24일 급·간식 영아반 식단표" loading="lazy">
           <span class="meal-photo-hint">🔍 크게 보기</span>
         </a>
         <ul class="meal-list">
-          <li><span class="meal-tag">오전간식</span><span class="meal-menu">돼지고기채소죽</span></li>
-          <li><span class="meal-tag">점심</span><span class="meal-menu">백미밥 · 열무된장국 · 닭갈비 · 파프리카양파조림 · 백김치</span></li>
-          <li><span class="meal-tag green">오후간식</span><span class="meal-menu">바나나 · 우유</span></li>
-          <li><span class="meal-tag green">연장간식</span><span class="meal-menu">감자전 · 옥수수차</span></li>
+          <li><span class="meal-tag">오전간식</span><span class="meal-menu">단호박죽</span></li>
+          <li><span class="meal-tag">점심</span><span class="meal-menu">백미밥 · 무채국 · 과일샐러드 · 느타리버섯불고기 · 피자 · 치킨너겟 · 떡볶이 · 백김치</span></li>
+          <li><span class="meal-tag green">오후간식</span><span class="meal-menu">머핀 · 우유</span></li>
+          <li><span class="meal-tag green">연장간식</span><span class="meal-menu">구운계란 · 액상발효유</span></li>
         </ul>
       </div>
     </div>
@@ -1200,6 +1246,7 @@
     </div>
     <div class="poster-body">
       <img id="poster-img" alt="">
+      <div id="poster-thumbs" class="poster-thumbs" role="group" aria-label="사진 선택"></div>
     </div>
     <div class="poster-foot">
       <a id="poster-original" class="poster-link" href="#" target="_blank" rel="noopener">원본 크기로 보기 ↗</a>
@@ -1237,6 +1284,14 @@
   /* 급·간식 식단 데이터 — 새 날짜는 이 배열 맨 앞에 한 항목만 추가하면 날짜 버튼과 식단이 자동 반영됩니다.
      사진은 meals/{date}-kids.jpg, meals/{date}-infant.jpg 파일을 함께 올려 주세요. */
   const MEAL_DAYS = [
+    {
+      date: '2026-12-24',
+      morning: '단호박죽',
+      afternoon: '머핀 · 우유',
+      evening: '구운계란 · 액상발효유',
+      kids: { lunch: '수수밥 · 무채국 · 과일샐러드 · 느타리버섯불고기 · 피자 · 치킨너겟 · 떡볶이 · 배추김치' },
+      infant: { lunch: '백미밥 · 무채국 · 과일샐러드 · 느타리버섯불고기 · 피자 · 치킨너겟 · 떡볶이 · 백김치' }
+    },
     {
       date: '2026-12-23',
       morning: '돼지고기채소죽',
@@ -1328,17 +1383,47 @@
   renderMealDays();
 
   let lastPosterTrigger = null;
+  function showPosterSrc(src, alt, index) {
+    const img = document.getElementById('poster-img');
+    img.src = src;
+    img.alt = alt;
+    document.getElementById('poster-original').href = src;
+    document.querySelectorAll('.poster-thumb').forEach((b, i) => {
+      b.classList.toggle('active', i === index);
+      b.setAttribute('aria-pressed', i === index ? 'true' : 'false');
+    });
+  }
+  function renderPosterThumbs(list, title, alt) {
+    const box = document.getElementById('poster-thumbs');
+    box.innerHTML = '';
+    if (list.length < 2) { box.classList.remove('show'); return; }
+    list.forEach((src, i) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'poster-thumb';
+      btn.setAttribute('aria-label', '사진 ' + (i + 1) + ' 보기');
+      const t = document.createElement('img');
+      t.src = src;
+      t.alt = '';
+      btn.appendChild(t);
+      const itemAlt = i === 0 ? alt : title + ' (사진 ' + (i + 1) + ')';
+      btn.addEventListener('click', () => showPosterSrc(src, itemAlt, i));
+      box.appendChild(btn);
+    });
+    box.classList.add('show');
+  }
   function openPoster(el) {
     const title = el.getAttribute('data-title') || '';
     const date = el.getAttribute('data-date') || '';
     const src = el.getAttribute('href') || '';
+    const alt = el.getAttribute('data-alt') || (title + ' 포스터');
     const modal = document.getElementById('poster-modal');
-    const img = document.getElementById('poster-img');
     document.getElementById('poster-title').textContent = title;
     document.getElementById('poster-date').textContent = date;
-    img.src = src;
-    img.alt = el.getAttribute('data-alt') || (title + ' 포스터');
-    document.getElementById('poster-original').href = src;
+    const gallery = (el.getAttribute('data-gallery') || '').split(',').map(s => s.trim()).filter(Boolean);
+    const list = gallery.length ? gallery : [src];
+    renderPosterThumbs(list, title, alt);
+    showPosterSrc(list[0], alt, 0);
     modal.classList.add('open');
     modal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
