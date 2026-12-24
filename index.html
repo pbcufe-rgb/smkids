@@ -202,19 +202,28 @@
     white-space: nowrap;
   }
   .hero {
-    background: linear-gradient(145deg, #ffe7c2 0%, #fff4e1 55%, #e8f5ec 100%);
-    color: #2b241d;
+    position: relative;
+    background-color: #173f2b;
+    background-image:
+      linear-gradient(158deg, rgba(13, 48, 32, 0.92) 0%, rgba(16, 56, 37, 0.70) 44%, rgba(12, 44, 29, 0.84) 100%),
+      url("gallery/playground-lawn.jpg");
+    background-size: cover;
+    background-position: center 45%;
+    background-repeat: no-repeat;
+    color: #fff;
     border-radius: 26px;
     padding: 26px 22px 24px;
-    box-shadow: var(--shadow);
-    border: 1px solid rgba(240, 138, 36, 0.16);
+    box-shadow: 0 12px 30px rgba(16, 44, 29, 0.24);
+    border: 1px solid rgba(255, 255, 255, 0.18);
     margin-bottom: 18px;
   }
   @media (prefers-color-scheme: dark) {
     .hero {
-      background: linear-gradient(145deg, #3c2e1f 0%, #2b241c 58%, #1e3126 100%);
-      color: var(--ink);
-      border-color: var(--line);
+      background-image:
+        linear-gradient(158deg, rgba(9, 34, 22, 0.93) 0%, rgba(11, 39, 26, 0.74) 44%, rgba(8, 30, 19, 0.86) 100%),
+        url("gallery/playground-lawn.jpg");
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.14);
     }
   }
   .hero h1 {
@@ -223,11 +232,22 @@
     line-height: 1.28;
     margin: 0 0 10px;
     font-weight: 400;
+    text-shadow: 0 2px 14px rgba(6, 22, 14, 0.55);
   }
   .hero p {
     margin: 0 0 18px;
     font-size: 15px;
-    opacity: 0.88;
+    color: #fff;
+    opacity: 0.95;
+    text-shadow: 0 1px 10px rgba(6, 22, 14, 0.65);
+  }
+  .hero .btn-secondary {
+    background: rgba(255, 255, 255, 0.94);
+    color: #173f2b;
+    border-color: transparent;
+  }
+  .hero .btn-primary {
+    box-shadow: 0 4px 14px rgba(6, 22, 14, 0.3);
   }
   .hero-actions {
     display: flex;
@@ -663,6 +683,56 @@
   @media (max-width: 520px) {
     .night-grid { grid-template-columns: 1fr; }
   }
+  /* Playground gallery (about tab) */
+  .play-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 10px;
+  }
+  .play-item { min-width: 0; }
+  .play-photo {
+    position: relative;
+    display: block;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background: var(--surface-soft);
+    cursor: zoom-in;
+  }
+  .play-photo img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+  .play-zoom {
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 13px;
+    line-height: 1;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid var(--line);
+  }
+  .play-caption {
+    margin: 7px 2px 0;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--ink);
+  }
+  .play-caption span {
+    display: block;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted);
+    margin-top: 1px;
+  }
   .meal-list { list-style: none; margin: 0; padding: 0; }
   .meal-list li {
     display: flex;
@@ -911,6 +981,41 @@
         <div class="age-box"><strong>만 1세</strong><span>4개 반 · 19명</span></div>
         <div class="age-box"><strong>만 2세</strong><span>3개 반 · 21명</span></div>
         <div class="age-box"><strong>만 3세 · 만 4, 5세반</strong><span>2개 반 · 36명</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>놀이터 · 인조잔디 마당</h2>
+      <p style="margin:0 0 14px; color: var(--muted); font-size:15px;">넓은 인조잔디 마당과 미끄럼틀 놀이터에서 아이들이 마음껏 뛰어놀아요. 사진을 누르면 크게 볼 수 있습니다.</p>
+      <div class="play-grid">
+        <div class="play-item">
+          <a class="play-photo" href="gallery/playground-lawn.jpg" data-title="놀이터 · 인조잔디 마당" data-date="넓은 잔디밭과 반가워요 현수막" data-alt="인조잔디 마당과 반가워요 현수막, 소명어린이집 간판" onclick="openPoster(this); return false;">
+            <img src="gallery/playground-lawn.jpg" alt="인조잔디 마당과 반가워요 현수막, 소명어린이집 간판" loading="lazy">
+            <span class="play-zoom" aria-hidden="true">🔍</span>
+          </a>
+          <p class="play-caption">인조잔디 마당<span>넓은 잔디밭에서 신나게 뛰어놀아요</span></p>
+        </div>
+        <div class="play-item">
+          <a class="play-photo" href="gallery/playground-deck.jpg" data-title="전구 조명이 켜진 데크 길" data-date="나무 데크와 잔디 마당" data-alt="전구 조명이 켜진 나무 데크 길과 잔디 마당" onclick="openPoster(this); return false;">
+            <img src="gallery/playground-deck.jpg" alt="전구 조명이 켜진 나무 데크 길과 잔디 마당" loading="lazy">
+            <span class="play-zoom" aria-hidden="true">🔍</span>
+          </a>
+          <p class="play-caption">전구 조명 데크 길<span>따뜻한 불빛이 아이들을 맞이해요</span></p>
+        </div>
+        <div class="play-item">
+          <a class="play-photo" href="gallery/playground-slide.jpg" data-title="미끄럼틀 조합놀이대" data-date="세모 텐트 쉼터와 시소" data-alt="미끄럼틀 조합놀이대와 세모 텐트 쉼터, 시소" onclick="openPoster(this); return false;">
+            <img src="gallery/playground-slide.jpg" alt="미끄럼틀 조합놀이대와 세모 텐트 쉼터, 시소" loading="lazy">
+            <span class="play-zoom" aria-hidden="true">🔍</span>
+          </a>
+          <p class="play-caption">미끄럼틀 놀이대<span>세모 텐트 쉼터와 시소가 함께 있어요</span></p>
+        </div>
+        <div class="play-item">
+          <a class="play-photo" href="gallery/playground-climb.jpg" data-title="암벽등반 · 퍼걸러 그늘 쉼터" data-date="계단과 등반대, 시소" data-alt="미끄럼틀 계단과 암벽등반대, 퍼걸러 그늘 쉼터" onclick="openPoster(this); return false;">
+            <img src="gallery/playground-climb.jpg" alt="미끄럼틀 계단과 암벽등반대, 퍼걸러 그늘 쉼터" loading="lazy">
+            <span class="play-zoom" aria-hidden="true">🔍</span>
+          </a>
+          <p class="play-caption">암벽등반 · 그늘 쉼터<span>계단으로 오르고 등반대도 있어요</span></p>
+        </div>
       </div>
     </div>
   </section>
@@ -1232,7 +1337,7 @@
     document.getElementById('poster-title').textContent = title;
     document.getElementById('poster-date').textContent = date;
     img.src = src;
-    img.alt = title + ' 포스터';
+    img.alt = el.getAttribute('data-alt') || (title + ' 포스터');
     document.getElementById('poster-original').href = src;
     modal.classList.add('open');
     modal.setAttribute('aria-hidden', 'false');
