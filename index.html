@@ -613,6 +613,12 @@
     border: 1px solid var(--line);
     background: #fff;
   }
+  .poster-audio {
+    display: none;
+    width: 100%;
+    margin-top: 10px;
+  }
+  .poster-audio.show { display: block; }
   .poster-thumbs {
     display: none;
     gap: 8px;
@@ -980,6 +986,16 @@
           </a>
         </li>
         <li class="notice-item poster-item">
+          <a class="poster-btn" href="posters/choir-2026-12-25.jpg" data-title="🎶 아이들 성탄 합창" data-date="2026.12.25" data-alt="촛불을 들고 성탄 노래를 부르는 아이들 (얼굴 모자이크)" data-audio="audio/choir-2026.mp3" onclick="openPoster(this); return false;">
+            <span class="notice-tag">행사</span>
+            <span class="poster-text">
+              <span class="notice-title">🎶 아이들 성탄 합창</span>
+              <span class="notice-date">2026.12.25</span>
+            </span>
+            <span class="poster-chip">🎵 노래 <span class="poster-arrow" aria-hidden="true">›</span></span>
+          </a>
+        </li>
+        <li class="notice-item poster-item">
           <a class="poster-btn" href="posters/christmas-party.jpg" data-title="성탄파티 (열린 어린이집의 날)" data-date="2026.12.23–24" onclick="openPoster(this); return false;">
             <span class="notice-tag">행사</span>
             <span class="poster-text">
@@ -1137,6 +1153,16 @@
               <span class="notice-date">2026.12.25</span>
             </span>
             <span class="poster-chip">포스터 <span class="poster-arrow" aria-hidden="true">›</span></span>
+          </a>
+        </li>
+        <li class="notice-item poster-item">
+          <a class="poster-btn" href="posters/choir-2026-12-25.jpg" data-title="🎶 아이들 성탄 합창" data-date="2026.12.25" data-alt="촛불을 들고 성탄 노래를 부르는 아이들 (얼굴 모자이크)" data-audio="audio/choir-2026.mp3" onclick="openPoster(this); return false;">
+            <span class="notice-tag">행사</span>
+            <span class="poster-text">
+              <span class="notice-title">🎶 아이들 성탄 합창</span>
+              <span class="notice-date">2026.12.25</span>
+            </span>
+            <span class="poster-chip">🎵 노래 <span class="poster-arrow" aria-hidden="true">›</span></span>
           </a>
         </li>
         <li class="notice-item poster-item">
@@ -1301,6 +1327,7 @@
     </div>
     <div class="poster-body">
       <img id="poster-img" alt="">
+      <audio id="poster-audio" class="poster-audio" controls loop playsinline preload="none" aria-label="아이들 성탄 합창 노래"></audio>
       <div id="poster-thumbs" class="poster-thumbs" role="group" aria-label="사진 선택"></div>
     </div>
     <div class="poster-foot">
@@ -1467,6 +1494,22 @@
     });
     box.classList.add('show');
   }
+  function setPosterAudio(src) {
+    const audio = document.getElementById('poster-audio');
+    if (!audio) return;
+    audio.pause();
+    if (src) {
+      if (audio.getAttribute('src') !== src) audio.setAttribute('src', src);
+      audio.classList.add('show');
+      audio.currentTime = 0;
+      const p = audio.play();
+      if (p && p.catch) p.catch(function () {});
+    } else {
+      audio.classList.remove('show');
+      audio.removeAttribute('src');
+      audio.load();
+    }
+  }
   function openPoster(el) {
     const title = el.getAttribute('data-title') || '';
     const date = el.getAttribute('data-date') || '';
@@ -1479,6 +1522,7 @@
     const list = gallery.length ? gallery : [src];
     renderPosterThumbs(list, title, alt);
     showPosterSrc(list[0], alt, 0);
+    setPosterAudio(el.getAttribute('data-audio') || '');
     modal.classList.add('open');
     modal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
@@ -1491,6 +1535,7 @@
     modal.classList.remove('open');
     modal.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
+    setPosterAudio('');
     if (lastPosterTrigger) {
       try { lastPosterTrigger.focus({ preventScroll: true }); } catch (e) {}
       lastPosterTrigger = null;
