@@ -619,6 +619,14 @@
     margin-top: 10px;
   }
   .poster-audio.show { display: block; }
+  .poster-desc {
+    margin: 12px 4px 2px;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--ink);
+    white-space: pre-line;
+  }
+  .poster-desc[hidden] { display: none; }
   .poster-thumbs {
     display: none;
     gap: 8px;
@@ -1026,13 +1034,13 @@
           </a>
         </li>
         <li class="notice-item poster-item">
-          <a class="poster-btn" href="posters/meju.jpg" data-title="메주만들기 체험" data-date="2026.12.18" onclick="openPoster(this); return false;">
+          <a class="poster-btn" href="posters/meju-2026.gif" data-title="메주 만들기" data-date="2026.12.18" data-gallery="posters/meju-2026.gif,posters/meju.jpg" data-desc="이 메주는 우리 아이들이 내년 한 해 먹을 간장과 된장이랍니다." onclick="openPoster(this); return false;">
             <span class="notice-tag green">체험</span>
             <span class="poster-text">
               <span class="notice-title">메주만들기 체험</span>
               <span class="notice-date">2026.12.18</span>
             </span>
-            <span class="poster-chip">포스터 <span class="poster-arrow" aria-hidden="true">›</span></span>
+            <span class="poster-chip">🎞 GIF <span class="poster-arrow" aria-hidden="true">›</span></span>
           </a>
         </li>
       </ul>
@@ -1196,13 +1204,13 @@
           </a>
         </li>
         <li class="notice-item poster-item">
-          <a class="poster-btn" href="posters/meju.jpg" data-title="메주만들기 체험" data-date="2026.12.18" onclick="openPoster(this); return false;">
+          <a class="poster-btn" href="posters/meju-2026.gif" data-title="메주 만들기" data-date="2026.12.18" data-gallery="posters/meju-2026.gif,posters/meju.jpg" data-desc="이 메주는 우리 아이들이 내년 한 해 먹을 간장과 된장이랍니다." onclick="openPoster(this); return false;">
             <span class="notice-tag green">체험</span>
             <span class="poster-text">
               <span class="notice-title">메주만들기 체험</span>
               <span class="notice-date">2026.12.18</span>
             </span>
-            <span class="poster-chip">포스터 <span class="poster-arrow" aria-hidden="true">›</span></span>
+            <span class="poster-chip">🎞 GIF <span class="poster-arrow" aria-hidden="true">›</span></span>
           </a>
         </li>
         <li class="notice-item">
@@ -1328,6 +1336,7 @@
     <div class="poster-body">
       <img id="poster-img" alt="">
       <audio id="poster-audio" class="poster-audio" controls loop playsinline preload="none" aria-label="아이들 성탄 합창 노래"></audio>
+      <p id="poster-desc" class="poster-desc" hidden></p>
       <div id="poster-thumbs" class="poster-thumbs" role="group" aria-label="사진 선택"></div>
     </div>
     <div class="poster-foot">
@@ -1523,6 +1532,9 @@
     renderPosterThumbs(list, title, alt);
     showPosterSrc(list[0], alt, 0);
     setPosterAudio(el.getAttribute('data-audio') || '');
+    const desc = el.getAttribute('data-desc') || '';
+    const descEl = document.getElementById('poster-desc');
+    if (descEl) { descEl.textContent = desc; descEl.hidden = !desc; }
     modal.classList.add('open');
     modal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
