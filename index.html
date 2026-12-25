@@ -10,6 +10,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
 <link rel="canonical" href="https://smkids.co.kr/">
+<link rel="me" href="https://blog.naver.com/8bang">
 <meta name="naver-site-verification" content="589260fe0b1c7b9b8012deb680f69a2f69fe85f1" />
 <meta name="google-site-verification" content="6BUo-SHJZjz5R1AAOLIFLzMTP9P5LmuT6OK8abD9UJo" />
 <meta name="mobile-web-app-capable" content="yes">
@@ -65,7 +66,7 @@
           "closes": "19:30"
         }
       ],
-      "sameAs": ["https://www.youtube.com/@smkids_kr"]
+      "sameAs": ["https://www.youtube.com/@smkids_kr", "https://blog.naver.com/8bang"]
     }
   ]
 }
@@ -217,6 +218,43 @@
   }
   .btn-yt:hover { background: #b52d26; }
   .yt-arrow { font-size: 14px; line-height: 1; margin-left: 4px; }
+  .blog-card {
+    background: linear-gradient(135deg, #eefaf1 0%, #f8fff9 100%);
+    border: 1px solid #c9ead3;
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 14px;
+  }
+  .blog-head { display: flex; align-items: center; gap: 11px; margin-bottom: 7px; }
+  .blog-badge {
+    flex-shrink: 0;
+    width: 42px;
+    height: 30px;
+    border-radius: 9px;
+    background: #03c75a;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    font-family: "Jua", sans-serif;
+    font-size: 13px;
+    line-height: 1;
+    box-shadow: 0 4px 10px rgba(3, 199, 90, 0.24);
+  }
+  .blog-title { font-family: "Jua", sans-serif; font-size: 20px; font-weight: 400; line-height: 1.2; margin: 0; color: #08793a; }
+  .blog-desc { margin: 0 0 14px; font-size: 14px; color: var(--muted); }
+  .blog-desc strong { color: #08793a; font-weight: 700; }
+  .btn-blog { width: 100%; background: #03c75a; color: #fff; box-shadow: 0 4px 12px rgba(3, 199, 90, 0.24); }
+  .btn-blog:hover { background: #02b250; }
+  .blog-arrow { font-size: 14px; line-height: 1; margin-left: 4px; }
+  .footer-link { color: var(--accent-deep); font-weight: 700; text-decoration: none; }
+  .footer-link:hover { text-decoration: underline; }
+  @media (prefers-color-scheme: dark) {
+    .blog-card { background: linear-gradient(135deg, #1e3528 0%, #1a2a21 100%); border-color: #2f5a41; }
+    .blog-title, .blog-desc strong { color: #8fe8b0; }
+    .blog-badge { box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3); }
+    .btn-blog { box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28); }
+  }
   @media (prefers-color-scheme: dark) {
     .yt-card {
       background: linear-gradient(135deg, #3b2523 0%, #2c211f 100%);
@@ -960,6 +998,15 @@
       <a class="btn btn-yt" href="https://www.youtube.com/@smkids_kr" target="_blank" rel="noopener" aria-label="소명어린이집 유튜브 채널 보러가기 (새 창)">채널 보러가기 <span class="yt-arrow" aria-hidden="true">↗</span></a>
     </div>
 
+    <div class="blog-card">
+      <div class="blog-head">
+        <span class="blog-badge" aria-hidden="true">blog</span>
+        <h2 class="blog-title">소명어린이집 네이버 블로그</h2>
+      </div>
+      <p class="blog-desc">아이들 활동 소식과 소명어린이집 이야기를 <strong>공식 블로그</strong>에서 전해요</p>
+      <a class="btn btn-blog" href="https://blog.naver.com/8bang" target="_blank" rel="noopener" aria-label="소명어린이집 네이버 블로그 보러가기 (새 창)">블로그 보러가기 <span class="blog-arrow" aria-hidden="true">↗</span></a>
+    </div>
+
     <div class="card">
       <h2>다가오는 소식 · 최근 활동</h2>
       <ul class="notice-list">
@@ -1312,7 +1359,8 @@
   </section>
 
   <footer class="site-footer">
-    © 2026 소명어린이집 · 대구광역시 동구 율하동로28길 39
+    © 2026 소명어린이집 · 대구광역시 동구 율하동로28길 39<br>
+    <a class="footer-link" href="https://blog.naver.com/8bang" target="_blank" rel="noopener">네이버 블로그</a> · <a class="footer-link" href="https://www.youtube.com/@smkids_kr" target="_blank" rel="noopener">유튜브</a>
   </footer>
 </div>
 
