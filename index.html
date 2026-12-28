@@ -651,6 +651,30 @@
     border: 1px solid var(--line);
     background: #fff;
   }
+  .poster-body img[hidden] { display: none; }
+  .poster-video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    background: #000;
+  }
+  .poster-video[hidden] { display: none; }
+  .poster-thumb { position: relative; }
+  .poster-thumb-play {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.22);
+    color: #fff;
+    font-size: 22px;
+    line-height: 1;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+  }
   .poster-audio {
     display: none;
     width: 100%;
@@ -1055,6 +1079,16 @@
           </a>
         </li>
         <li class="notice-item poster-item">
+          <a class="poster-btn" href="gallery/snowplay-2026-12-28-1.jpg" data-title="☃️ 대구에 눈이 펑펑! 놀이터 겨울 눈놀이" data-date="2026.12.28" data-alt="빨간·노란 썰매를 타고 꼬마 눈사람을 빚는 겨울 눈놀이 (얼굴 모자이크)" data-video="gallery/snowplay-2026-12-28.mp4" data-poster="gallery/snowplay-2026-12-28-1.jpg" data-gallery="gallery/snowplay-2026-12-28-1.jpg,gallery/snowplay-2026-12-28-2.jpg,gallery/snowplay-2026-12-28-3.jpg,gallery/snowplay-2026-12-28-4.jpg,gallery/snowplay-2026-12-28-5.jpg" data-desc="아침 일찍 현관과 마당 눈을 치워 두고 나니, 등원한 아이들이 놀이터에 나와 빨간·노란 썰매를 타고 꼬마 눈사람도 빚으며 즐거운 겨울 눈놀이를 했어요.&#10;※ 아이들과 선생님의 초상권 보호를 위해 영상과 사진 속 얼굴은 모자이크 처리했어요." data-blog-url="https://blog.naver.com/8bang/224533577222" onclick="openPoster(this); return false;">
+            <span class="notice-tag">소식</span>
+            <span class="poster-text">
+              <span class="notice-title">☃️ 대구에 눈이 펑펑! 놀이터 겨울 눈놀이</span>
+              <span class="notice-date">2026.12.28</span>
+            </span>
+            <span class="poster-chip">영상 <span class="poster-arrow" aria-hidden="true">›</span></span>
+          </a>
+        </li>
+        <li class="notice-item poster-item">
           <a class="poster-btn" href="gallery/snow-2026-12-28-1.jpg" data-title="❄️ 하얀 눈이 쌓인 소명어린이집" data-date="2026.12.28" data-alt="하얀 눈이 소복이 쌓인 소명어린이집 외관 전경 (차량 번호판 모자이크)" data-gallery="gallery/snow-2026-12-28-1.jpg,gallery/snow-2026-12-28-2.jpg,gallery/snow-2026-12-28-3.jpg,gallery/snow-2026-12-28-4.jpg" data-desc="오늘은 자율등원 날이지만, 등원하는 아이들과 찾아오시는 분들 모두 미끄러지지 않도록 아침 일찍부터 현관과 마당의 눈을 부지런히 치웠습니다.&#10;※ 사진 속 차량 번호판은 모자이크 처리했어요." data-blog-url="https://blog.naver.com/8bang/224533409369" onclick="openPoster(this); return false;">
             <span class="notice-tag">소식</span>
             <span class="poster-text">
@@ -1232,6 +1266,16 @@
               <span class="notice-date">2026.12.28–31</span>
             </span>
             <span class="poster-chip">포스터 <span class="poster-arrow" aria-hidden="true">›</span></span>
+          </a>
+        </li>
+        <li class="notice-item poster-item">
+          <a class="poster-btn" href="gallery/snowplay-2026-12-28-1.jpg" data-title="☃️ 대구에 눈이 펑펑! 놀이터 겨울 눈놀이" data-date="2026.12.28" data-alt="빨간·노란 썰매를 타고 꼬마 눈사람을 빚는 겨울 눈놀이 (얼굴 모자이크)" data-video="gallery/snowplay-2026-12-28.mp4" data-poster="gallery/snowplay-2026-12-28-1.jpg" data-gallery="gallery/snowplay-2026-12-28-1.jpg,gallery/snowplay-2026-12-28-2.jpg,gallery/snowplay-2026-12-28-3.jpg,gallery/snowplay-2026-12-28-4.jpg,gallery/snowplay-2026-12-28-5.jpg" data-desc="아침 일찍 현관과 마당 눈을 치워 두고 나니, 등원한 아이들이 놀이터에 나와 빨간·노란 썰매를 타고 꼬마 눈사람도 빚으며 즐거운 겨울 눈놀이를 했어요.&#10;※ 아이들과 선생님의 초상권 보호를 위해 영상과 사진 속 얼굴은 모자이크 처리했어요." data-blog-url="https://blog.naver.com/8bang/224533577222" onclick="openPoster(this); return false;">
+            <span class="notice-tag">소식</span>
+            <span class="poster-text">
+              <span class="notice-title">☃️ 대구에 눈이 펑펑! 놀이터 겨울 눈놀이</span>
+              <span class="notice-date">2026.12.28</span>
+            </span>
+            <span class="poster-chip">영상 <span class="poster-arrow" aria-hidden="true">›</span></span>
           </a>
         </li>
         <li class="notice-item poster-item">
@@ -1428,6 +1472,7 @@
     </div>
     <div class="poster-body">
       <img id="poster-img" alt="">
+      <video id="poster-video" class="poster-video" controls playsinline preload="metadata" hidden></video>
       <audio id="poster-audio" class="poster-audio" controls loop playsinline preload="none" aria-label="아이들 성탄 합창 노래"></audio>
       <p id="poster-desc" class="poster-desc" hidden></p>
       <div id="poster-thumbs" class="poster-thumbs" role="group" aria-label="사진 선택"></div>
@@ -1568,20 +1613,65 @@
   renderMealDays();
 
   let lastPosterTrigger = null;
-  function showPosterSrc(src, alt, index) {
-    const img = document.getElementById('poster-img');
-    img.src = src;
-    img.alt = alt;
-    document.getElementById('poster-original').href = src;
+  let currentPosterVideo = '';
+  function markPosterThumb(index) {
     document.querySelectorAll('.poster-thumb').forEach((b, i) => {
       b.classList.toggle('active', i === index);
       b.setAttribute('aria-pressed', i === index ? 'true' : 'false');
     });
   }
-  function renderPosterThumbs(list, title, alt) {
+  function showPosterSrc(src, alt, index) {
+    const img = document.getElementById('poster-img');
+    const video = document.getElementById('poster-video');
+    if (video) { video.pause(); video.hidden = true; }
+    img.hidden = false;
+    img.src = src;
+    img.alt = alt;
+    document.getElementById('poster-original').href = src;
+    markPosterThumb(index);
+  }
+  function showPosterVideo(poster, index) {
+    const img = document.getElementById('poster-img');
+    const video = document.getElementById('poster-video');
+    if (!video || !currentPosterVideo) return;
+    img.hidden = true;
+    video.hidden = false;
+    video.setAttribute('poster', poster || '');
+    if (video.getAttribute('src') !== currentPosterVideo) video.setAttribute('src', currentPosterVideo);
+    document.getElementById('poster-original').href = currentPosterVideo;
+    markPosterThumb(index);
+  }
+  function stopPosterVideo() {
+    const video = document.getElementById('poster-video');
+    if (!video) return;
+    video.pause();
+    video.removeAttribute('src');
+    video.removeAttribute('poster');
+    video.hidden = true;
+    video.load();
+  }
+  function renderPosterThumbs(list, title, alt, videoSrc, posterSrc) {
     const box = document.getElementById('poster-thumbs');
     box.innerHTML = '';
-    if (list.length < 2) { box.classList.remove('show'); return; }
+    const offset = videoSrc ? 1 : 0;
+    if (list.length + offset < 2) { box.classList.remove('show'); return; }
+    if (videoSrc) {
+      const vbtn = document.createElement('button');
+      vbtn.type = 'button';
+      vbtn.className = 'poster-thumb';
+      vbtn.setAttribute('aria-label', '영상 보기');
+      const vt = document.createElement('img');
+      vt.src = posterSrc || list[0];
+      vt.alt = '';
+      vbtn.appendChild(vt);
+      const play = document.createElement('span');
+      play.className = 'poster-thumb-play';
+      play.textContent = '▶';
+      play.setAttribute('aria-hidden', 'true');
+      vbtn.appendChild(play);
+      vbtn.addEventListener('click', () => showPosterVideo(posterSrc || list[0], 0));
+      box.appendChild(vbtn);
+    }
     list.forEach((src, i) => {
       const btn = document.createElement('button');
       btn.type = 'button';
@@ -1592,7 +1682,7 @@
       t.alt = '';
       btn.appendChild(t);
       const itemAlt = i === 0 ? alt : title + ' (사진 ' + (i + 1) + ')';
-      btn.addEventListener('click', () => showPosterSrc(src, itemAlt, i));
+      btn.addEventListener('click', () => showPosterSrc(src, itemAlt, i + offset));
       box.appendChild(btn);
     });
     box.classList.add('show');
@@ -1623,8 +1713,15 @@
     document.getElementById('poster-date').textContent = date;
     const gallery = (el.getAttribute('data-gallery') || '').split(',').map(s => s.trim()).filter(Boolean);
     const list = gallery.length ? gallery : [src];
-    renderPosterThumbs(list, title, alt);
-    showPosterSrc(list[0], alt, 0);
+    const videoSrc = el.getAttribute('data-video') || '';
+    currentPosterVideo = videoSrc;
+    const posterSrc = el.getAttribute('data-poster') || '';
+    renderPosterThumbs(list, title, alt, videoSrc, posterSrc);
+    if (videoSrc) {
+      showPosterVideo(posterSrc || list[0], 0);
+    } else {
+      showPosterSrc(list[0], alt, 0);
+    }
     setPosterAudio(el.getAttribute('data-audio') || '');
     const desc = el.getAttribute('data-desc') || '';
     const descEl = document.getElementById('poster-desc');
@@ -1654,6 +1751,8 @@
     modal.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
     setPosterAudio('');
+    stopPosterVideo();
+    currentPosterVideo = '';
     if (lastPosterTrigger) {
       try { lastPosterTrigger.focus({ preventScroll: true }); } catch (e) {}
       lastPosterTrigger = null;
