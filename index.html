@@ -691,6 +691,29 @@
     background: #fff;
   }
   .poster-thumb.active { border-color: var(--accent); }
+  .poster-blog {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    min-height: 44px;
+    margin-top: 12px;
+    padding: 0 14px;
+    border-radius: 12px;
+    background: #03c75a;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    box-shadow: 0 4px 12px rgba(3, 199, 90, 0.24);
+  }
+  .poster-blog:hover, .poster-blog:active { background: #02b250; }
+  .poster-blog[hidden] { display: none; }
+  @media (prefers-color-scheme: dark) {
+    .poster-blog { box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28); }
+  }
   .poster-foot {
     display: flex;
     align-items: center;
@@ -1032,7 +1055,7 @@
           </a>
         </li>
         <li class="notice-item poster-item">
-          <a class="poster-btn" href="gallery/snow-2026-12-28-1.jpg" data-title="❄️ 하얀 눈이 쌓인 소명어린이집" data-date="2026.12.28" data-alt="하얀 눈이 소복이 쌓인 소명어린이집 외관 전경 (차량 번호판 모자이크)" data-gallery="gallery/snow-2026-12-28-1.jpg,gallery/snow-2026-12-28-2.jpg,gallery/snow-2026-12-28-3.jpg,gallery/snow-2026-12-28-4.jpg" data-desc="오늘은 자율등원 날이지만, 등원하는 아이들과 찾아오시는 분들 모두 미끄러지지 않도록 아침 일찍부터 현관과 마당의 눈을 부지런히 치웠습니다.&#10;※ 사진 속 차량 번호판은 모자이크 처리했어요." onclick="openPoster(this); return false;">
+          <a class="poster-btn" href="gallery/snow-2026-12-28-1.jpg" data-title="❄️ 하얀 눈이 쌓인 소명어린이집" data-date="2026.12.28" data-alt="하얀 눈이 소복이 쌓인 소명어린이집 외관 전경 (차량 번호판 모자이크)" data-gallery="gallery/snow-2026-12-28-1.jpg,gallery/snow-2026-12-28-2.jpg,gallery/snow-2026-12-28-3.jpg,gallery/snow-2026-12-28-4.jpg" data-desc="오늘은 자율등원 날이지만, 등원하는 아이들과 찾아오시는 분들 모두 미끄러지지 않도록 아침 일찍부터 현관과 마당의 눈을 부지런히 치웠습니다.&#10;※ 사진 속 차량 번호판은 모자이크 처리했어요." data-blog-url="https://blog.naver.com/8bang/224533409369" onclick="openPoster(this); return false;">
             <span class="notice-tag">소식</span>
             <span class="poster-text">
               <span class="notice-title">❄️ 하얀 눈이 쌓인 소명어린이집</span>
@@ -1212,7 +1235,7 @@
           </a>
         </li>
         <li class="notice-item poster-item">
-          <a class="poster-btn" href="gallery/snow-2026-12-28-1.jpg" data-title="❄️ 하얀 눈이 쌓인 소명어린이집" data-date="2026.12.28" data-alt="하얀 눈이 소복이 쌓인 소명어린이집 외관 전경 (차량 번호판 모자이크)" data-gallery="gallery/snow-2026-12-28-1.jpg,gallery/snow-2026-12-28-2.jpg,gallery/snow-2026-12-28-3.jpg,gallery/snow-2026-12-28-4.jpg" data-desc="오늘은 자율등원 날이지만, 등원하는 아이들과 찾아오시는 분들 모두 미끄러지지 않도록 아침 일찍부터 현관과 마당의 눈을 부지런히 치웠습니다.&#10;※ 사진 속 차량 번호판은 모자이크 처리했어요." onclick="openPoster(this); return false;">
+          <a class="poster-btn" href="gallery/snow-2026-12-28-1.jpg" data-title="❄️ 하얀 눈이 쌓인 소명어린이집" data-date="2026.12.28" data-alt="하얀 눈이 소복이 쌓인 소명어린이집 외관 전경 (차량 번호판 모자이크)" data-gallery="gallery/snow-2026-12-28-1.jpg,gallery/snow-2026-12-28-2.jpg,gallery/snow-2026-12-28-3.jpg,gallery/snow-2026-12-28-4.jpg" data-desc="오늘은 자율등원 날이지만, 등원하는 아이들과 찾아오시는 분들 모두 미끄러지지 않도록 아침 일찍부터 현관과 마당의 눈을 부지런히 치웠습니다.&#10;※ 사진 속 차량 번호판은 모자이크 처리했어요." data-blog-url="https://blog.naver.com/8bang/224533409369" onclick="openPoster(this); return false;">
             <span class="notice-tag">소식</span>
             <span class="poster-text">
               <span class="notice-title">❄️ 하얀 눈이 쌓인 소명어린이집</span>
@@ -1408,6 +1431,7 @@
       <audio id="poster-audio" class="poster-audio" controls loop playsinline preload="none" aria-label="아이들 성탄 합창 노래"></audio>
       <p id="poster-desc" class="poster-desc" hidden></p>
       <div id="poster-thumbs" class="poster-thumbs" role="group" aria-label="사진 선택"></div>
+      <a id="poster-blog" class="poster-blog" target="_blank" rel="noopener noreferrer" hidden>블로그에서 자세한 이야기 보기 ↗</a>
     </div>
     <div class="poster-foot">
       <a id="poster-original" class="poster-link" href="#" target="_blank" rel="noopener">원본 크기로 보기 ↗</a>
@@ -1605,6 +1629,18 @@
     const desc = el.getAttribute('data-desc') || '';
     const descEl = document.getElementById('poster-desc');
     if (descEl) { descEl.textContent = desc; descEl.hidden = !desc; }
+    const blogUrl = el.getAttribute('data-blog-url') || '';
+    const blogEl = document.getElementById('poster-blog');
+    if (blogEl) {
+      if (blogUrl) {
+        blogEl.href = blogUrl;
+        blogEl.textContent = el.getAttribute('data-blog-label') || '블로그에서 자세한 이야기 보기 ↗';
+        blogEl.hidden = false;
+      } else {
+        blogEl.hidden = true;
+        blogEl.removeAttribute('href');
+      }
+    }
     modal.classList.add('open');
     modal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
